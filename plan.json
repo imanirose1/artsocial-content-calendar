@@ -1,0 +1,218 @@
+{
+  "title": "ArtSocial 805 Content Calendar",
+  "month": "2027-01",
+  "updated": "2026-12-30",
+  "timezone": "America/Los_Angeles",
+  "events": [
+    {
+      "id": "pub-ac45d734e729006aa739828a",
+      "date": "2027-01-01",
+      "title": "Feed | Creative start to 2027",
+      "description": "• Invite followers to make time for creativity.\n• Ask what they want to create this year."
+    },
+    {
+      "id": "pub-2d3d54a8ffeb574465be1725",
+      "date": "2027-01-01",
+      "title": "Story | January workshops",
+      "description": "Pet Portraits Jan 7 · Clay Trivets Jan 9 · Botanical Painting Jan 10."
+    },
+    {
+      "id": "pub-e8425727c3457761c1c7e076",
+      "date": "2027-01-02",
+      "title": "Story | Pet Portraits reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-d4b46c07f234cd34f9f917d0",
+      "date": "2027-01-04",
+      "title": "Newsletter | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-66c2d441e60c974ab6200f1a",
+      "date": "2027-01-04",
+      "title": "Story | Clay Trivets reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-76dac2d8bdab84b03e198b31",
+      "date": "2027-01-04",
+      "title": "Story | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-24ce26c7e740c12af3f5f027",
+      "date": "2027-01-05",
+      "title": "Carousel | January classes",
+      "description": ""
+    },
+    {
+      "id": "pub-64d70b58ad28c0b0b6f115e9",
+      "date": "2027-01-05",
+      "title": "Story | Botanical Painting reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-2fe25e86b20daebaca530037",
+      "date": "2027-01-05",
+      "title": "Story | Pet Portraits last chance",
+      "description": "Event January 7. Skip if bookings are strong."
+    },
+    {
+      "id": "pub-7e90ef9f401d6c6117c8ba94",
+      "date": "2027-01-06",
+      "title": "Story | Frozen Pond",
+      "description": "Stoneware workshop January 16."
+    },
+    {
+      "id": "pub-1ad8f3cc650072ba72eba224",
+      "date": "2027-01-07",
+      "title": "Reel | Pottery painting tips",
+      "description": "• Show three beginner brush techniques.\n• Film close-ups of the before-and-after results."
+    },
+    {
+      "id": "pub-47486871bc6f14e107aad91f",
+      "date": "2027-01-07",
+      "title": "Story | Clay Trivets last chance",
+      "description": "Event January 9. Skip if bookings are strong."
+    },
+    {
+      "id": "pub-594dec63c112c0de6bc7f84a",
+      "date": "2027-01-08",
+      "title": "Story | Botanical Painting last chance",
+      "description": "Event January 10. Skip if bookings are strong."
+    },
+    {
+      "id": "pub-2ce3daaaa6517a23d9e03ca3",
+      "date": "2027-01-09",
+      "title": "Feed | Customer creations",
+      "description": "• Feature a customer project with permission.\n• Share the story or inspiration behind it."
+    },
+    {
+      "id": "pub-bec8d718af6122eefdfa308b",
+      "date": "2027-01-11",
+      "title": "Newsletter | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-8ca970e6bf253e50206ba6d0",
+      "date": "2027-01-11",
+      "title": "Story | Frozen Pond reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-10b53000e8888d413ca1811d",
+      "date": "2027-01-11",
+      "title": "Story | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-f4d307897f990f5779d56a62",
+      "date": "2027-01-12",
+      "title": "Carousel | First studio visit",
+      "description": "• Walk through choosing a project.\n• Answer one common beginner question."
+    },
+    {
+      "id": "pub-10e0d46e143c1b09d39b0dac",
+      "date": "2027-01-14",
+      "title": "Reel | Paint Your Pet",
+      "description": ""
+    },
+    {
+      "id": "pub-13a88fc75bf4cff276bd5620",
+      "date": "2027-01-14",
+      "title": "Story | Frozen Pond last chance",
+      "description": "Event January 16. Skip if bookings are strong."
+    },
+    {
+      "id": "pub-081da16c174c846386df74d1",
+      "date": "2027-01-16",
+      "title": "Feed | Staff spotlight",
+      "description": "• Meet a staff member and their favorite project.\n• Share their go-to creative tip."
+    },
+    {
+      "id": "pub-83bf2498c341eee02bc64bf7",
+      "date": "2027-01-18",
+      "title": "Newsletter | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-20babedb5a6e84ce7c1d9388",
+      "date": "2027-01-18",
+      "title": "Story | Paint Your Pet reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-575c27666aa2923f32f6b8a6",
+      "date": "2027-01-18",
+      "title": "Story | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-1608fb9924ee2727cf91c33b",
+      "date": "2027-01-19",
+      "title": "Carousel | Glow Paint Night",
+      "description": ""
+    },
+    {
+      "id": "pub-e082fa05ccdf742dfcabc8b0",
+      "date": "2027-01-21",
+      "title": "Reel | Pottery from start to finish",
+      "description": "• Film a blank piece becoming a finished design.\n• Show close-ups of one painting technique."
+    },
+    {
+      "id": "pub-c93a387fa40a73c800b733df",
+      "date": "2027-01-21",
+      "title": "Story | Paint Your Pet last chance",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-e4bc67a32f580efe1a851736",
+      "date": "2027-01-23",
+      "title": "Feed | Winter color inspiration",
+      "description": "• Show two winter-inspired pottery palettes.\n• Ask followers which colors they would choose."
+    },
+    {
+      "id": "pub-6d6e40b48382df6655d3000e",
+      "date": "2027-01-24",
+      "title": "Story | Glow Paint Night reminder",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-6fff0b48a1fa47f8c2ff3123",
+      "date": "2027-01-25",
+      "title": "Newsletter | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-a6972fff175fad7ccbd0a417",
+      "date": "2027-01-25",
+      "title": "Story | This week at ArtSocial",
+      "description": ""
+    },
+    {
+      "id": "pub-72cd1f184cb1fd79c86279ab",
+      "date": "2027-01-26",
+      "title": "Carousel | January customer creations",
+      "description": "• Feature three customer projects with permission.\n• Highlight different takes on the same design."
+    },
+    {
+      "id": "pub-3c4e3a5a689599bfc7805c5b",
+      "date": "2027-01-27",
+      "title": "Story | Glow Paint Night last chance",
+      "description": "Skip if bookings are strong."
+    },
+    {
+      "id": "pub-a6ccc6a4daa55be9ebdabf47",
+      "date": "2027-01-28",
+      "title": "Reel | Studio day in the life",
+      "description": "• Film setup, supplies and hands creating.\n• Finish with a few completed projects."
+    },
+    {
+      "id": "pub-f9c98ae3a4a8750ef07efd87",
+      "date": "2027-01-30",
+      "title": "Carousel | February event calendar",
+      "description": ""
+    }
+  ]
+}
