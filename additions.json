@@ -16,5 +16,23 @@
     "deleted": true,
     "revision": 1,
     "updated_at": "2026-12-31T03:26:27.735194+00:00"
+  },
+  {
+    "id": "pub-20babedb5a6e84ce7c1d9388",
+    "date": "2027-01-18",
+    "title": "Story | Paint Your Pet reminder",
+    "description": "Skip if bookings are strong.",
+    "deleted": true,
+    "revision": 1,
+    "updated_at": "2026-12-31T10:22:19.669119+00:00"
+  },
+  {
+    "id": "pub-c93a387fa40a73c800b733df",
+    "date": "2027-01-21",
+    "title": "Story | Paint Your Pet last chance",
+    "description": "Skip if bookings are strong.",
+    "deleted": true,
+    "revision": 1,
+    "updated_at": "2026-12-31T10:22:37.980769+00:00"
   }
 ]
