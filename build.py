@@ -17,7 +17,11 @@ def fold(s):
         else: current+=c
     return '\r\n'.join(parts+[current])
 lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ArtSocial805//Content Calendar//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:ArtSocial Content','X-WR-TIMEZONE:America/Los_Angeles','REFRESH-INTERVAL;VALUE=DURATION:PT6H','X-PUBLISHED-TTL:PT6H']
-for e in plan['events']:
+additions = json.loads((ROOT/'additions.json').read_text()) if (ROOT/'additions.json').exists() else []
+base_ids = {e['id'] for e in plan['events']}
+events = plan['events'] + [e for e in additions if e['id'] not in base_ids]
+events.sort(key=lambda e: (e['date'], e['title']))
+for e in events:
     if not e['id'].startswith('pub-'):
         e['id']='pub-'+hashlib.sha256(e['id'].encode()).hexdigest()[:24]
     day=dt.date.fromisoformat(e['date'])
@@ -27,4 +31,4 @@ for e in plan['events']:
 lines+=['END:VCALENDAR']
 (ROOT/'content.ics').write_bytes(('\r\n'.join(map(fold,lines))+'\r\n').encode())
 (ROOT/'plan.json').write_text(json.dumps(plan,indent=2,ensure_ascii=False)+'\n')
-print(f"Built {len(plan['events'])} publications")
+print(f"Built {len(events)} publications")
