@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "pub-f3e618777331445fa666e0df",
+    "date": "2027-01-02",
+    "title": "Feed | Art LABS announcement",
+    "description": "Already created and approved",
+    "deleted": false,
+    "revision": 1,
+    "updated_at": "2026-12-31T03:24:04.624539+00:00"
+  },
+  {
+    "id": "pub-e8425727c3457761c1c7e076",
+    "date": "2027-01-02",
+    "title": "Story | Pet Portraits reminder",
+    "description": "Skip if bookings are strong.",
+    "deleted": true,
+    "revision": 1,
+    "updated_at": "2026-12-31T03:26:27.735194+00:00"
+  }
+]
