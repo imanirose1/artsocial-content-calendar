@@ -26,7 +26,14 @@ def main():
         if date.year!=2027 or date.month!=1: raise ValueError('Outside January scope')
         if e['title'].split(' | ')[0] not in ('Feed','Carousel','Reel','Story','Newsletter'): raise ValueError('Invalid content type')
         if len(e['title'])>180 or len(e.get('description',''))>1000: raise ValueError('Invalid public content')
-        clean.append({k:e.get(k,'') for k in ('id','date','title','description')})
+        record={k:e.get(k,'') for k in ('id','date','title','description')}
+        record['deleted']=e.get('deleted',False)
+        record['revision']=e.get('revision',1)
+        if not isinstance(record['deleted'],bool) or type(record['revision']) is not int or record['revision']<1: raise ValueError('Invalid change metadata')
+        if e.get('updated_at'):
+            dt.datetime.fromisoformat(e['updated_at'].replace('Z','+00:00'))
+            record['updated_at']=e['updated_at']
+        clean.append(record)
     if len({e['id'] for e in clean})!=len(clean): raise ValueError('Duplicate IDs')
     clean.sort(key=lambda e:(e['date'],e['title'],e['id']))
     (ROOT/'additions.json').write_text(json.dumps(clean,indent=2,ensure_ascii=False)+'\n')

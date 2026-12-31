@@ -4,7 +4,7 @@
   const endpoint='https://crysynidomxmkhzagctk.supabase.co/rest/v1/rpc/';
   const publishable='sb_publishable_i2Yk7NYVmqrhQ9w8P0zXUA_z5lmSEpS';
   const labels={draft:'Draft',ready:'Ready for review',approved:'Approved',changes_requested:'Changes requested'};
-  let key='',current=null,images=[],baseline='',busy=false,generation=0;
+  let key='',current=null,currentEvent=null,images=[],baseline='',busy=false,generation=0;
   const statuses=new Map();
   const area=document.getElementById('post-review');
   const dialog=document.getElementById('detail');
@@ -17,7 +17,7 @@
   async function rpc(name,args){
     const response=await fetch(endpoint+'artsocial_review_'+name,{method:'POST',headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,...args}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
     const result=await response.json().catch(()=>null);
-    if(!response.ok){if(response.status===404)throw Error('Review storage is not set up yet. Finish the Supabase setup first.');if(response.status===409)throw Error('This post changed elsewhere. Copy any unsaved text, close it and reopen before saving.');throw Error(result?.message||'Could not connect. Please try again.');}
+    if(!response.ok){if(response.status===404)throw Error('The calendar needs its latest Supabase setup update. Run the provided script, then refresh.');if(response.status===409)throw Error(result?.message||'This post changed elsewhere. Copy any unsaved text, close it and reopen before saving.');throw Error(result?.message||'Could not connect. Please try again.');}
     return result;
   }
   function badges(){for(const button of document.querySelectorAll('.event[data-id]')){button.querySelector('.review-badge')?.remove();const state=statuses.get(button.dataset.id);if(state){const badge=document.createElement('span');badge.className='review-badge status-'+state;badge.textContent=labels[state]||state;button.append(badge);}}}
@@ -37,13 +37,16 @@
   }
   function show(record){
     current=record;images=structuredClone(record.images||[]);
-    area.innerHTML=`<div class="review-top"><h3>Photos & review</h3><span class="review-state"></span></div><p class="small" id="review-saved"></p><div id="review-images" class="review-images"></div><label class="upload-label" for="review-files">Add preview photos</label><input id="review-files" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="small">Up to 5 images. Photos are resized for review; keep full-quality originals in Canva. For video, add a viewing link below.</p><label for="review-media">Canva or video link (optional)</label><input id="review-media" type="url" placeholder="https://…"><a id="review-media-open" target="_blank" rel="noopener noreferrer" hidden>Open media ↗</a><label for="review-caption">Caption</label><textarea id="review-caption" rows="4" maxlength="10000"></textarea><label for="review-notes">Your notes</label><textarea id="review-notes" rows="3" maxlength="10000"></textarea><label for="review-feedback">Feedback / changes requested</label><textarea id="review-feedback" rows="3" maxlength="10000"></textarea><label for="review-author">Your name (optional)</label><input id="review-author" maxlength="80" placeholder="Imani or Karyn"><div class="review-actions"><button class="button primary" id="review-save">Save changes</button><button class="button" id="review-ready">Ready for review</button><button class="button" id="review-approve">Approve</button><button class="button" id="review-changes">Request changes</button></div><p id="review-message" role="status" aria-live="polite"></p><p class="small">Changing photos, caption, notes or media returns an approved post to Draft. Names and approvals are informal; the shared link does not verify identity.</p>`;
+    area.innerHTML=`<div class="review-top"><h3>Photos & review</h3><span class="review-state"></span></div><div class="schedule-controls"><label for="review-date">Publication date</label><div class="schedule-row"><input id="review-date" type="date" min="2027-01-01" max="2027-01-31"><button class="button" id="review-save-date">Save date</button><button class="button danger" id="review-delete-event">Delete from calendar</button></div></div><p class="small" id="review-saved"></p><div id="review-images" class="review-images"></div><label class="upload-label" for="review-files">Add preview photos</label><input id="review-files" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="small">Up to 5 images. Photos are resized for review; keep full-quality originals in Canva. For video, add a viewing link below.</p><label for="review-media">Canva or video link (optional)</label><input id="review-media" type="url" placeholder="https://…"><a id="review-media-open" target="_blank" rel="noopener noreferrer" hidden>Open media ↗</a><label for="review-caption">Caption</label><textarea id="review-caption" rows="4" maxlength="10000"></textarea><label for="review-notes">Your notes</label><textarea id="review-notes" rows="3" maxlength="10000"></textarea><label for="review-feedback">Feedback / changes requested</label><textarea id="review-feedback" rows="3" maxlength="10000"></textarea><label for="review-author">Your name (optional)</label><input id="review-author" maxlength="80" placeholder="Imani or Karyn"><div class="review-actions"><button class="button primary" id="review-save">Save changes</button><button class="button" id="review-ready">Ready for review</button><button class="button" id="review-approve">Approve</button><button class="button" id="review-changes">Request changes</button></div><p id="review-message" role="status" aria-live="polite"></p><p class="small">Changing photos, caption, notes or media returns an approved post to Draft. Names and approvals are informal; the shared link does not verify identity.</p>`;
     area.querySelector('.review-state').textContent=labels[record.status]||'Draft';
     area.querySelector('.review-state').classList.add('status-'+record.status);
     for(const [field,id] of [['caption','review-caption'],['notes','review-notes'],['feedback','review-feedback'],['media_url','review-media']])document.getElementById(id).value=record[field]||'';
     try{document.getElementById('review-author').value=sessionStorage.getItem('artsocial-review-name')||'';}catch{}
     const media=document.getElementById('review-media-open');if(/^https:\/\//.test(record.media_url||'')){media.href=record.media_url;media.hidden=false;}
     if(record.updated_at){const saved=new Date(record.updated_at).toLocaleString();text('review-saved','Last saved '+saved+(record.author?' · '+record.author:''));}
+    document.getElementById('review-date').value=currentEvent.date;
+    document.getElementById('review-save-date').onclick=()=>changeCalendar(false);
+    document.getElementById('review-delete-event').onclick=()=>changeCalendar(true);
     showImages();baseline=JSON.stringify(draft());
     document.getElementById('review-files').onchange=async event=>{
       const files=[...event.target.files],ticket=generation;
@@ -86,8 +89,30 @@
     catch(error){if(ticket===generation)message(error.message,true);}
     finally{if(ticket===generation)buttonsDisabled(false);}
   }
+  async function editCalendar(event,date,deleted){
+    return rpc('edit_event',{p_id:event.id,p_expected_revision:event.revision||0,p_date:date,p_title:event.title,p_notes:event.description||'',p_deleted:deleted});
+  }
+  async function changeCalendar(deleted){
+    if(busy)return;
+    if(isDirty()){message('Save your photos and notes before changing the calendar entry.',true);return;}
+    const date=deleted?currentEvent.date:document.getElementById('review-date').value;
+    if(!/^2027-01-(0[1-9]|[12][0-9]|3[01])$/.test(date)){message('Choose a date in January.',true);return;}
+    if(!deleted&&date===currentEvent.date){message('That is already the publication date.');return;}
+    if(deleted&&!confirm('Remove “'+currentEvent.title+'” from the calendar? Saved photos and notes will be kept.'))return;
+    const ticket=generation;buttonsDisabled(true);message(deleted?'Removing from calendar…':'Saving date…');
+    try{
+      const changed=await editCalendar(currentEvent,date,deleted);if(ticket!==generation)return;
+      statuses.set(changed.id,'draft');window.artSocialCalendar.update(changed);
+      if(deleted){
+        dialog.close();const banner=document.getElementById('review-banner');banner.hidden=false;banner.replaceChildren(document.createTextNode('Removed from calendar. '));
+        const undo=document.createElement('button');undo.className='button';undo.textContent='Undo';banner.append(undo);
+        undo.onclick=async()=>{undo.disabled=true;try{const restored=await editCalendar(changed,changed.date,false);statuses.set(restored.id,'draft');window.artSocialCalendar.update(restored);banner.textContent='Calendar entry restored. Saved photos and notes are still attached.';}catch(error){banner.textContent=error.message;}};
+      }else{await open(changed);message('Date updated. Photos and notes kept; the post is back in Draft for a fresh review.');}
+    }catch(error){if(ticket===generation)message(error.message,true);}
+    finally{if(ticket===generation)buttonsDisabled(false);}
+  }
   async function open(event){
-    generation++;const ticket=generation;current=null;baseline='';busy=false;
+    generation++;const ticket=generation;currentEvent=event;current=null;baseline='';busy=false;
     if(!key){area.innerHTML='<p class="small review-locked">Photos, notes and approvals open through your shared review link.</p>';return;}
     area.innerHTML='<p role="status">Loading photos and notes…</p>';
     try{const record=await rpc('get',{p_post_id:event.id});if(ticket!==generation||!dialog.open)return;show(record);statuses.set(event.id,record.status);badges();}
